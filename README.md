@@ -4,6 +4,8 @@
 
 ### Memory in the Sky: Low-Altitude Question Answering with Multi-Agent Memory Aggregation
 
+**Accepted for publication in IEEE Transactions on Communications · 2026**
+
 Chengyang Li<sup>1</sup>, Yujie Wan<sup>2</sup>, Shuai Wang<sup>3</sup>, Kejiang Ye<sup>3</sup>, Weijie Yuan<sup>2</sup>, Boyu Zhou<sup>2</sup>, Yik-Chung Wu<sup>1</sup>, Chengzhong Xu<sup>4</sup>, and Huseyin Arslan<sup>5</sup>
 
 <sup>1</sup>The University of Hong Kong · <sup>2</sup>Southern University of Science and Technology<br>
@@ -290,15 +292,18 @@ If you find this work useful, please cite:
 
 ### Journal version
 
+Accepted for publication in **IEEE Transactions on Communications**. The preprint remains available on arXiv.
+
 ```bibtex
-@misc{li2026memoryinthesky,
-  title  = {Memory in the Sky: Low-Altitude Question Answering with Multi-Agent Memory Aggregation},
-  author = {Li, Chengyang and Wan, Yujie and Wang, Shuai and Ye, Kejiang and Yuan, Weijie and Zhou, Boyu and Wu, Yik-Chung and Xu, Chengzhong and Arslan, Huseyin},
-  year   = {2026},
-  eprint = {2609.35431},
+@article{li2026memoryinthesky,
+  title   = {Memory in the Sky: Low-Altitude Question Answering with Multi-Agent Memory Aggregation},
+  author  = {Li, Chengyang and Wan, Yujie and Wang, Shuai and Ye, Kejiang and Yuan, Weijie and Zhou, Boyu and Wu, Yik-Chung and Xu, Chengzhong and Arslan, Huseyin},
+  journal = {IEEE Transactions on Communications},
+  year    = {2026},
+  eprint  = {2609.35431},
   archivePrefix = {arXiv},
   primaryClass = {cs.RO},
-  url    = {https://arxiv.org/abs/2609.35431}
+  url     = {https://arxiv.org/abs/2609.35431}
 }
 ```
 
