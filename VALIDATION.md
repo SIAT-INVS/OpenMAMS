@@ -1,5 +1,32 @@
 # Validation
 
+## End-to-end checks on 2026-12-08
+
+The three packages installed together in a new Linux Python 3.11 virtual
+environment based on upstream commit `d46b8a0`. The run used the bundled
+configuration, previously downloaded model weights, a local Ollama service
+and CPU embeddings. The recording, delivery, database and answers were
+generated during validation.
+
+- **Bundled Town04 example.** The 400-satellite backhaul and FIFO replay
+  delivered all ten frames by the 30-second deadline. All ten captions matched
+  the delivered image hashes. The QA command reopened the database and answered
+  a separate question before evaluation. All 22 evaluation questions completed.
+  This run scored 15/22 (68.18%), with 6/10 presence, 7/10 camera location
+  and 2/2 UAV attribution answers correct.
+- **New CARLA recording.** CARLA 0.9.16 recorded two UAVs in Town04 for two
+  seconds at 2 FPS. All eight RGB frames reached the receiver. With
+  `--interval 3`, the database contained the first observation for each UAV.
+  A query restricted to UAV 1 returned its initial camera coordinates within
+  0.001 m of the recorder pose. The question used a reference from this capture.
+- **Regression tests.** All 46 recorder, NTN and QA tests passed. LangGraph
+  and Milvus Lite emitted deprecation warnings. `pip check` passed.
+
+To repeat the bundled run, follow the [Town04 instructions](README.md#run-the-town04-workflow).
+The accuracy depends on model output. These checks cover the released RGB,
+delivery and QA pipeline. Paper optimization experiments require additional
+implementations described in the [release scope](README.md#code).
+
 ## Sample inference — 2026-10-03
 
 Real local inference used Qwen3-VL-8B, Mxbai-Embed-Large-v1 on CPU, and Qwen3-8B
