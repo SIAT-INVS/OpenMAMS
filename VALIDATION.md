@@ -5,8 +5,8 @@
 The three packages installed together in a new Linux Python 3.11 virtual
 environment based on upstream commit `d46b8a0`. The run used the bundled
 configuration, previously downloaded model weights, a local Ollama service
-and CPU embeddings. The recording, delivery, database and answers were
-generated during validation.
+and CPU embeddings. Both runs generated new delivery manifests, databases and
+answers. The second run also generated a new CARLA recording.
 
 - **Bundled Town04 example.** The 400-satellite backhaul and FIFO replay
   delivered all ten frames by the 30-second deadline. All ten captions matched
@@ -45,7 +45,7 @@ The sample checks the QA workflow and interfaces. It uses camera-coordinate
 references and does not reproduce the paper experiments. CARLA collection,
 NTN delivery, fresh installation, and multi-machine deployment were not rerun.
 
-## Regression and packaging checks
+### October regression and packaging checks
 
 - QA: 18 tests passed, including bounded parsing/retry and UAV-filtering checks.
 - NTN: 12 tests passed.

@@ -53,19 +53,24 @@ Use **Linux and Python 3.11**. For data collection, install the CARLA server and
 Town04/Town05 maps separately, with matching **CARLA 0.9.16** client/server versions.
 NumPy and Pillow support capture; NumPy and pandas support the NTN module.
 
-Run the following commands from the repository root:
+Clone the QA branch from the fork and create a Python environment.
 
 ```bash
-git clone https://github.com/SIAT-INVS/OpenMAMS.git
+git clone --branch qa/end-to-end-workflow https://github.com/KevinLADLee/OpenMAMS.git
 cd OpenMAMS
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -e './uav_data_recorder[carla]' -e ./ntn
 ```
 
-If you only need one module, install just its path. CARLA is not required for
-satellite backhaul simulation or replaying an existing recording.
-All commands below also run from the repository root, with the environment activated.
+For the bundled four-UAV example, continue to [Run the Town04 workflow](#run-the-town04-workflow).
+To collect your own RGB recording and process it through NTN and QA, install all three packages.
+
+```bash
+python -m pip install -e './uav_data_recorder[carla]' -e ./ntn -e ./multi_agent_question_answering
+```
+
+Each module can also be installed separately. Run the commands below from the
+repository root with the environment activated.
 
 ## UAV data recorder
 
