@@ -41,11 +41,9 @@ experimental results, and system demonstrations are on the [project website](htt
 | `ntn/` | Satellite geometry, uplink/downlink scheduling, and FIFO image-delivery replay | [Satellite backhaul](#satellite-backhaul) |
 | `multi_agent_question_answering/` | Multi-UAV memory construction, spatiotemporal retrieval, and QA evaluation | [Multi-agent QA](#multi-agent-question-answering) |
 
-The modules install independently and connect through recording files. This release
-contains the recorder, satellite backhaul tools, and multi-UAV memory QA. The
-paper's memory valuation, GAE, and MemCen optimization implementations are not
-included. The available workflow is recording → optional NTN delivery → memory
-construction → QA.
+The modules exchange recording files. Run QA on the original RGB frames or on the
+subset delivered by NTN. The paper's memory valuation, GAE and MemCen optimization
+implementations are outside the scope of this release.
 
 ## Installation
 
@@ -206,13 +204,6 @@ Use `--output` in a new directory when changing FPV/caption settings. `--font`,
 `--ollama`, and `--ffmpeg` override local defaults. For legacy schema-v1 captures,
 omit `--interval` and `--fpv-pitch` to use the recorded settings.
 
-CPU-only projection/synchronization tests (CARLA-basis tests skip if unavailable):
-
-```bash
-pip install pytest
-python -m pytest uav_data_recorder/tests -q
-```
-
 ## Satellite backhaul
 
 Run the included 400-satellite example:
@@ -269,122 +260,47 @@ contains per-frame results. Use a new output directory for each run.
 
 Append `--help` to any command for its options, including `openmams-record --help`.
 
-### Tests
-
-```bash
-pip install -e './ntn[test]'
-python -m pytest ntn/tests -q
-```
-
 ## Multi-agent question answering
 
 ### Run the Town04 workflow
 
-From the repository root, activate a Linux Python 3.11 environment and install
-the two packages used by the example. The ten RGB frames and their camera poses
-are included, so you can start here without a CARLA server.
-
-```bash
-pip install -e ./ntn -e ./multi_agent_question_answering
-```
-
+The [Town04 sample](multi_agent_question_answering/examples/town04) includes ten
+RGB frames from four UAVs and 22 questions. It runs without a CARLA server.
 Install [Ollama](https://ollama.com/download/linux) and start `ollama serve` in
-a separate terminal if the service is not already running. Then run:
+another terminal if needed. From the activated environment, run
 
 ```bash
+python -m pip install -e ./ntn -e ./multi_agent_question_answering
 ollama pull qwen3-vl:8b-instruct
 ollama pull qwen3:8b
 bash multi_agent_question_answering/scripts/run_town04.sh runs/town04_qa
 ```
 
-Use a new output directory each time. The script simulates the 400-satellite
-backhaul, replays the four-UAV recording, captions the delivered frames, builds
-a Milvus Lite database, reopens it to answer a question, and scores all 22 example
-questions. The CPU embedding model `mixedbread-ai/mxbai-embed-large-v1` downloads
-on first use. See [validation](VALIDATION.md) for observed results.
-
-| Output under `runs/town04_qa/` | What to check |
-| --- | --- |
-| `received/delivery.json` | The supplied example delivers 10 frames by 30 s. |
-| `memory/memory.json` | `completed` is true and `memories` is 10 with the example settings. |
-| `answer.json` | Answer, allowed UAVs and retrieval trace for one question. |
-| `evaluation.json` | `completed` is true, `total` is 22, and each answer has a score. |
+Use a new output directory each time. The script replays the recording over NTN,
+builds a memory from delivered images, and writes `answer.json` and
+`evaluation.json`. The CPU embedding model downloads on first use.
+See [validation](VALIDATION.md) for output checks, scoring and tests.
 
 ### Use your own recording
 
-Follow [UAV data recorder](#uav-data-recorder) to collect a perspective RGB
-recording, then [replay it](#replay-a-recording). Check that `delivered_frames`
-in `runs/received/delivery.json` is positive. If it is zero, increase the replay
-deadline and choose a fresh output directory. To use all original images, point
-`build --data` at the recording directory instead.
+[Record perspective RGB frames](#uav-data-recorder), [simulate the backhaul](#satellite-backhaul)
+and [replay the recording](#replay-a-recording) to produce `runs/received`.
+For QA on the original frames, use `--data runs/town04` instead.
 
 ```bash
 openmams-qa build --data runs/received --output runs/my_memory --interval 3
-openmams-qa ask --db runs/my_memory/memory.db --uavs 1 --question 'What did UAV 1 observe?' --output runs/my_answer.json
+openmams-qa ask --db runs/my_memory/memory.db --uavs 1 \
+  --question 'What did UAV 1 observe?' --output runs/my_answer.json
 ```
 
-Choose UAV IDs present in `my_memory/memory.json`. To score a new scene, supply
-questions and ground truth for that recording in the format below:
+Choose UAV IDs listed in `runs/my_memory/memory.json`. To evaluate your recording,
+create `my_questions.json` with its own ground truth using the
+[Town04 question format](multi_agent_question_answering/examples/town04/questions.json).
 
 ```bash
-openmams-qa evaluate --db runs/my_memory/memory.db --uavs 1 --questions my_questions.json --output runs/my_evaluation.json
+openmams-qa evaluate --db runs/my_memory/memory.db --uavs 1 \
+  --questions my_questions.json --output runs/my_evaluation.json
 ```
-
-### QA options
-
-<details>
-<summary>Configuration, inputs, evaluation, existing databases, and video</summary>
-
-Model settings are in `multi_agent_question_answering/multi_agent_qa/config.json`.
-Use `openmams-qa --config my_config.json build ...` to load another configuration.
-`--uavs` restricts the memories available to retrieval before answering.
-
-Input requires a completed `capture.json`, `frames.jsonl`, and relative image paths.
-Each selected frame contributes a caption, UAV ID, timestamp, and camera pose.
-`--interval` controls caption sampling per UAV; `0` keeps every frame.
-Build outputs are `memory.db`, `captions.jsonl`, and `memory.json`, including model
-information and input hashes. Stored positions use `[camera_x, camera_y, yaw_radians]`.
-Capture times map to a fixed UTC date.
-
-Question files are JSON lists:
-
-```json
-[
-  {"id":"presence-green","question":"Is there a green car?","type":"exact","answer":"YES"},
-  {"id":"where-green","question":"Where was the green car observed? Return the observing camera's [x, y] coordinates.","type":"where","answer":[300.49,-354.65]},
-  {"id":"which-green","question":"Which UAVs observed a green car?","type":"uav_set","answer":[1]}
-]
-```
-
-Scoring uses yes/no match, XY distance ≤ 50 m, or exact UAV-ID set match.
-Where references must match the coordinate target requested in the question;
-our 22-question example uses observing camera positions. Evaluation records
-answers, retrieval traces, errors, and model metadata. Use `--timeout` to change
-the default 90-second limit per question.
-
-Existing databases require the original embedding configuration and a database
-filename matching the collection name. Databases without `memory.json` retain
-the legacy time offset `1721761000`; use `--time-offset` to override it.
-
-Render a recording as a captioned grid:
-
-```bash
-pip install -e './multi_agent_question_answering[video]'
-openmams-caption-video --data runs/town05 --output runs/town05_captioned.mp4 \
-  --work runs/town05_video --interval 3 --columns 5 --tile-width 640
-```
-
-Use `--model`, `--ollama`, or `--font` to override the defaults. Caption checkpoints
-are saved under `--work` and can resume after interruption. Use a new video output path.
-
-Run QA tests from the repository root:
-
-```bash
-pip install -e './multi_agent_question_answering[test]'
-python -m pytest multi_agent_question_answering/tests -q
-```
-
-</details>
 
 ## Sources and licenses
 

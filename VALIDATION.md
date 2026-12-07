@@ -1,5 +1,42 @@
 # Validation
 
+## Check a Town04 run
+
+Follow the [Town04 workflow](README.md#run-the-town04-workflow) and inspect the
+files under `runs/town04_qa/`.
+
+| File | Expected with the bundled example |
+| --- | --- |
+| `received/delivery.json` | `delivered_frames` is 10 at the 30-second deadline. |
+| `memory/memory.json` | `completed` is true and `memories` is 10. The script uses `--interval 0` to retain each delivered frame. |
+| `answer.json` | Contains the answer to the green-car question, allowed UAV IDs and retrieval trace. |
+| `evaluation.json` | `completed` is true and `total` is 22. Each result has a score. |
+
+For a new recording, check that replay delivered at least one frame before
+building memory. If none arrived, increase the deadline and replay into a new
+directory. Build inputs are a completed `capture.json`, `frames.jsonl` and the
+referenced images. Compare `captions.jsonl` with the delivered frame manifest
+and image hashes to verify which observations entered memory.
+
+Presence questions use a yes/no match. Location questions in the sample ask for
+the observing camera's world XY coordinates and allow a 50 m error. UAV attribution
+requires an exact set of IDs. Use the [sample questions](multi_agent_question_answering/examples/town04/questions.json)
+as a template when preparing ground truth for another recording.
+
+## Run regression tests
+
+From the repository root in the activated Linux Python 3.11 environment, run
+
+```bash
+python -m pip install -e './uav_data_recorder[carla,panorama]' -e './ntn[test]' -e './multi_agent_question_answering[test]'
+python -m pip check
+python -m pytest -q uav_data_recorder/tests ntn/tests multi_agent_question_answering/tests
+```
+
+The recorder tests cover projection and synchronization. CARLA-basis checks skip
+if the Python client is unavailable. The QA retrieval test uses a local Milvus Lite
+socket. To test one module, pass only its test directory to pytest.
+
 ## End-to-end checks on 2026-12-08
 
 The three packages installed together in a new Linux Python 3.11 virtual
