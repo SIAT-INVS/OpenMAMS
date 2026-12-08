@@ -41,8 +41,8 @@ experimental results, and system demonstrations are on the [project website](htt
 | `ntn/` | Satellite geometry, uplink/downlink scheduling, and FIFO image-delivery replay | [Satellite backhaul](#satellite-backhaul) |
 | `multi_agent_question_answering/` | Multi-UAV memory construction, spatiotemporal retrieval, and QA evaluation | [Multi-agent QA](#multi-agent-question-answering) |
 
-The modules exchange recording files. Run QA on the original RGB frames or on the
-subset delivered by NTN. The paper's memory valuation, GAE and MemCen optimization
+OpenMAMS builds a shared memory from UAV recordings to answer questions about what each UAV observed.
+The paper's memory valuation, GAE and MemCen optimization
 implementations are outside the scope of this release.
 
 ## Installation
