@@ -39,10 +39,11 @@ experimental results, and system demonstrations are on the [project website](htt
 | --- | --- | --- |
 | `uav_data_recorder/` | Synchronized CARLA RGB images, camera poses, routes, and object ground truth | [UAV data recorder](#uav-data-recorder) |
 | `ntn/` | Satellite geometry, uplink/downlink scheduling, and FIFO image-delivery replay | [Satellite backhaul](#satellite-backhaul) |
+| `multi_agent_question_answering/` | Multi-UAV memory construction, spatiotemporal retrieval, and QA evaluation | [Multi-agent QA](#multi-agent-question-answering) |
 
-The modules install independently and connect through recording files. This release
-contains the recorder and satellite backhaul tools; the paper's memory valuation,
-GAE, and MemCen optimization implementations are not included.
+OpenMAMS builds a shared memory from UAV recordings to answer questions about what each UAV observed.
+The paper's memory valuation, GAE and MemCen optimization
+implementations are outside the scope of this release.
 
 ## Installation
 
@@ -50,19 +51,24 @@ Use **Linux and Python 3.11**. For data collection, install the CARLA server and
 Town04/Town05 maps separately, with matching **CARLA 0.9.16** client/server versions.
 NumPy and Pillow support capture; NumPy and pandas support the NTN module.
 
-Run the following commands from the repository root:
+Clone the QA branch from the fork and create a Python environment.
 
 ```bash
-git clone https://github.com/SIAT-INVS/OpenMAMS.git
+git clone --branch qa/end-to-end-workflow https://github.com/KevinLADLee/OpenMAMS.git
 cd OpenMAMS
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -e './uav_data_recorder[carla]' -e ./ntn
 ```
 
-If you only need one module, install just its path. CARLA is not required for
-satellite backhaul simulation or replaying an existing recording.
-All commands below also run from the repository root, with the environment activated.
+For the bundled four-UAV example, continue to [Run the Town04 workflow](#run-the-town04-workflow).
+To collect your own RGB recording and process it through NTN and QA, install all three packages.
+
+```bash
+python -m pip install -e './uav_data_recorder[carla]' -e ./ntn -e ./multi_agent_question_answering
+```
+
+Each module can also be installed separately. Run the commands below from the
+repository root with the environment activated.
 
 ## UAV data recorder
 
@@ -198,13 +204,6 @@ Use `--output` in a new directory when changing FPV/caption settings. `--font`,
 `--ollama`, and `--ffmpeg` override local defaults. For legacy schema-v1 captures,
 omit `--interval` and `--fpv-pitch` to use the recorded settings.
 
-CPU-only projection/synchronization tests (CARLA-basis tests skip if unavailable):
-
-```bash
-pip install pytest
-python -m pytest uav_data_recorder/tests -q
-```
-
 ## Satellite backhaul
 
 Run the included 400-satellite example:
@@ -261,16 +260,52 @@ contains per-frame results. Use a new output directory for each run.
 
 Append `--help` to any command for its options, including `openmams-record --help`.
 
-### Tests
+## Multi-agent question answering
+
+### Run the Town04 workflow
+
+The [Town04 sample](multi_agent_question_answering/examples/town04) includes ten
+RGB frames from four UAVs and 22 questions. It runs without a CARLA server.
+Install [Ollama](https://ollama.com/download/linux) and start `ollama serve` in
+another terminal if needed. From the activated environment, run
 
 ```bash
-pip install -e './ntn[test]'
-python -m pytest ntn/tests -q
+python -m pip install -e ./ntn -e ./multi_agent_question_answering
+ollama pull qwen3-vl:8b-instruct
+ollama pull qwen3:8b
+bash multi_agent_question_answering/scripts/run_town04.sh runs/town04_qa
+```
+
+Use a new output directory each time. The script replays the recording over NTN,
+builds a memory from delivered images, and writes `answer.json` and
+`evaluation.json`. The CPU embedding model downloads on first use.
+See [validation](VALIDATION.md) for output checks, scoring and tests.
+
+### Use your own recording
+
+[Record perspective RGB frames](#uav-data-recorder), [simulate the backhaul](#satellite-backhaul)
+and [replay the recording](#replay-a-recording) to produce `runs/received`.
+For QA on the original frames, use `--data runs/town04` instead.
+
+```bash
+openmams-qa build --data runs/received --output runs/my_memory --interval 3
+openmams-qa ask --db runs/my_memory/memory.db --uavs 1 \
+  --question 'What did UAV 1 observe?' --output runs/my_answer.json
+```
+
+Choose UAV IDs listed in `runs/my_memory/memory.json`. To evaluate your recording,
+create `my_questions.json` with its own ground truth using the
+[Town04 question format](multi_agent_question_answering/examples/town04/questions.json).
+
+```bash
+openmams-qa evaluate --db runs/my_memory/memory.db --uavs 1 \
+  --questions my_questions.json --output runs/my_evaluation.json
 ```
 
 ## Sources and licenses
 
 - Recorder: [MIT license](uav_data_recorder/LICENSE).
+- QA includes ReMEmbR components under the [NVIDIA research and evaluation license](multi_agent_question_answering/LICENSE.md). See the [file provenance](multi_agent_question_answering/provenance.json).
 - [LEOPath](https://github.com/Fundacio-i2CAT/LEOPath) (AGPL-3.0) and
   [OpenNTN](https://github.com/ant-uni-bremen/OpenNTN) (MIT). Fetched repositories
   retain their original licenses and copyright notices.
@@ -281,7 +316,7 @@ python -m pytest ntn/tests -q
 
 We thank the authors and contributors of:
 
-- [ReMEmbR](https://github.com/NVIDIA-AI-IOT/remembr), for components used in our research QA pipeline.
+- [ReMEmbR](https://github.com/NVIDIA-AI-IOT/remembr) inspired our approach to memory-based QA, and we substantially adapted its components for OpenMAMS.
 - [Qwen3-VL](https://github.com/QwenLM/Qwen3-VL) and [Qwen3](https://github.com/QwenLM/Qwen3), for models used in our captioning and question-answering research.
 - [CARLA](https://github.com/carla-simulator/carla) and [CARLA Dataset Tools](https://github.com/KevinLADLee/carla_dataset_tools), for simulation and data-collection tools.
 - [LEOPath](https://github.com/Fundacio-i2CAT/LEOPath) and [OpenNTN](https://github.com/ant-uni-bremen/OpenNTN), for satellite-topology and optional channel-model tools.
