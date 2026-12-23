@@ -1,0 +1,2075 @@
+{
+  "schema_version": "1.1",
+  "graph_type": "semantic_observation_scene_graph",
+  "uav_id": 1,
+  "coordinate_frame": "COLMAP",
+  "coordinate_semantics": "observer_pose_only; no reconstructed object centers",
+  "identity_semantics": "category/landmark aggregation across caption observations",
+  "extraction": {
+    "method": "GPT_curated_from_pose_captions_with_pose_evidence",
+    "model_role": "semantic extraction, normalization, cross-pose merge, and evidence review",
+    "source_modality": "five-view pose captions plus COLMAP observer poses",
+    "limitations": [
+      "no per-object depth",
+      "no instance segmentation masks",
+      "no guaranteed cross-view physical instance association"
+    ]
+  },
+  "statistics": {
+    "observations": 40,
+    "nodes": 21,
+    "edges": 13,
+    "question_eligible_nodes": 13,
+    "source_caption_characters": 16076
+  },
+  "nodes": [
+    {
+      "id": "uav_01:object:wooden_deck",
+      "type": "semantic_landmark_or_category",
+      "label": "wooden deck",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [
+        {
+          "value": "deck",
+          "mentions": 1
+        },
+        {
+          "value": "terrace",
+          "mentions": 1
+        },
+        {
+          "value": "patio",
+          "mentions": 1
+        }
+      ],
+      "attributes": {
+        "material": [
+          {
+            "value": "wood",
+            "mentions": 40,
+            "pose_ids": [
+              4,
+              11,
+              18,
+              25,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              50,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              74,
+              81,
+              88,
+              95,
+              102
+            ]
+          }
+        ]
+      },
+      "observation_count": 40,
+      "mention_count": 40,
+      "support_ratio": 1.0,
+      "pose_ids": [
+        4,
+        11,
+        18,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        50,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        74,
+        81,
+        88,
+        95,
+        102
+      ],
+      "explicit_counts": [],
+      "salience": "high",
+      "background": true,
+      "question_eligible": false
+    },
+    {
+      "id": "uav_01:object:glass_building",
+      "type": "semantic_landmark_or_category",
+      "label": "glass building",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [
+        {
+          "value": "glass structure",
+          "mentions": 1
+        },
+        {
+          "value": "glass pavilion",
+          "mentions": 1
+        }
+      ],
+      "attributes": {
+        "material": [
+          {
+            "value": "glass",
+            "mentions": 40,
+            "pose_ids": [
+              4,
+              11,
+              18,
+              25,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              50,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              74,
+              81,
+              88,
+              95,
+              102
+            ]
+          }
+        ]
+      },
+      "observation_count": 40,
+      "mention_count": 40,
+      "support_ratio": 1.0,
+      "pose_ids": [
+        4,
+        11,
+        18,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        50,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        74,
+        81,
+        88,
+        95,
+        102
+      ],
+      "explicit_counts": [],
+      "salience": "high",
+      "background": true,
+      "question_eligible": false
+    },
+    {
+      "id": "uav_01:object:river",
+      "type": "semantic_landmark_or_category",
+      "label": "river",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [
+        {
+          "value": "canal",
+          "mentions": 1
+        },
+        {
+          "value": "water",
+          "mentions": 1
+        }
+      ],
+      "attributes": {
+        "color": [
+          {
+            "value": "brown",
+            "mentions": 6,
+            "pose_ids": [
+              32,
+              60,
+              61,
+              62,
+              63,
+              64
+            ]
+          }
+        ]
+      },
+      "observation_count": 30,
+      "mention_count": 30,
+      "support_ratio": 0.75,
+      "pose_ids": [
+        18,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        74,
+        81,
+        88,
+        95,
+        102
+      ],
+      "explicit_counts": [],
+      "salience": "high",
+      "background": true,
+      "question_eligible": false
+    },
+    {
+      "id": "uav_01:object:railing",
+      "type": "semantic_landmark_or_category",
+      "label": "railing",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [],
+      "attributes": {},
+      "observation_count": 30,
+      "mention_count": 30,
+      "support_ratio": 0.75,
+      "pose_ids": [
+        18,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        74,
+        81,
+        88,
+        95,
+        102
+      ],
+      "explicit_counts": [],
+      "salience": "medium",
+      "background": true,
+      "question_eligible": false
+    },
+    {
+      "id": "uav_01:object:riverside_path",
+      "type": "semantic_landmark_or_category",
+      "label": "riverside path",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [
+        {
+          "value": "path",
+          "mentions": 1
+        },
+        {
+          "value": "walkway",
+          "mentions": 1
+        }
+      ],
+      "attributes": {},
+      "observation_count": 26,
+      "mention_count": 26,
+      "support_ratio": 0.65,
+      "pose_ids": [
+        18,
+        25,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        74,
+        81
+      ],
+      "explicit_counts": [],
+      "salience": "medium",
+      "background": true,
+      "question_eligible": false
+    },
+    {
+      "id": "uav_01:object:tree",
+      "type": "semantic_landmark_or_category",
+      "label": "tree",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [],
+      "attributes": {},
+      "observation_count": 40,
+      "mention_count": 40,
+      "support_ratio": 1.0,
+      "pose_ids": [
+        4,
+        11,
+        18,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        50,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        74,
+        81,
+        88,
+        95,
+        102
+      ],
+      "explicit_counts": [],
+      "salience": "medium",
+      "background": true,
+      "question_eligible": false
+    },
+    {
+      "id": "uav_01:object:person",
+      "type": "semantic_landmark_or_category",
+      "label": "person",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [
+        {
+          "value": "people",
+          "mentions": 1
+        },
+        {
+          "value": "man",
+          "mentions": 1
+        },
+        {
+          "value": "child",
+          "mentions": 1
+        }
+      ],
+      "attributes": {},
+      "observation_count": 40,
+      "mention_count": 40,
+      "support_ratio": 1.0,
+      "pose_ids": [
+        4,
+        11,
+        18,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        50,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        74,
+        81,
+        88,
+        95,
+        102
+      ],
+      "explicit_counts": [
+        {
+          "value": 3,
+          "mentions": 2,
+          "pose_ids": [
+            4,
+            54
+          ]
+        }
+      ],
+      "salience": "medium",
+      "background": false,
+      "question_eligible": true
+    },
+    {
+      "id": "uav_01:object:chair",
+      "type": "semantic_landmark_or_category",
+      "label": "chair",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [
+        {
+          "value": "wicker chair",
+          "mentions": 1
+        }
+      ],
+      "attributes": {
+        "material": [
+          {
+            "value": "wicker",
+            "mentions": 18,
+            "pose_ids": [
+              11,
+              18,
+              25,
+              33,
+              34,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66
+            ]
+          }
+        ]
+      },
+      "observation_count": 38,
+      "mention_count": 38,
+      "support_ratio": 0.95,
+      "pose_ids": [
+        4,
+        11,
+        18,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        74,
+        81,
+        88,
+        95,
+        102
+      ],
+      "explicit_counts": [
+        {
+          "value": 2,
+          "mentions": 1,
+          "pose_ids": [
+            25
+          ]
+        }
+      ],
+      "salience": "medium",
+      "background": false,
+      "question_eligible": true
+    },
+    {
+      "id": "uav_01:object:table",
+      "type": "semantic_landmark_or_category",
+      "label": "table",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [],
+      "attributes": {},
+      "observation_count": 36,
+      "mention_count": 36,
+      "support_ratio": 0.9,
+      "pose_ids": [
+        11,
+        18,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        74,
+        81,
+        88,
+        95,
+        102
+      ],
+      "explicit_counts": [],
+      "salience": "medium",
+      "background": false,
+      "question_eligible": true
+    },
+    {
+      "id": "uav_01:object:umbrella",
+      "type": "semantic_landmark_or_category",
+      "label": "umbrella",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [
+        {
+          "value": "patio umbrella",
+          "mentions": 1
+        }
+      ],
+      "attributes": {
+        "color": [
+          {
+            "value": "maroon",
+            "mentions": 15,
+            "pose_ids": [
+              4,
+              11,
+              18,
+              32,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              50,
+              56,
+              57,
+              58,
+              59
+            ]
+          },
+          {
+            "value": "red",
+            "mentions": 21,
+            "pose_ids": [
+              33,
+              35,
+              36,
+              37,
+              42,
+              43,
+              53,
+              54,
+              55,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              68,
+              70,
+              88,
+              95,
+              102
+            ]
+          },
+          {
+            "value": "pink",
+            "mentions": 4,
+            "pose_ids": [
+              25,
+              34,
+              69,
+              70
+            ]
+          }
+        ],
+        "state": [
+          {
+            "value": "closed",
+            "mentions": 1,
+            "pose_ids": [
+              18
+            ]
+          }
+        ]
+      },
+      "observation_count": 39,
+      "mention_count": 39,
+      "support_ratio": 0.975,
+      "pose_ids": [
+        4,
+        11,
+        18,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        50,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        74,
+        81,
+        88,
+        95,
+        102
+      ],
+      "explicit_counts": [],
+      "salience": "medium",
+      "background": false,
+      "question_eligible": true
+    },
+    {
+      "id": "uav_01:object:electric_scooter",
+      "type": "semantic_landmark_or_category",
+      "label": "electric scooter",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [
+        {
+          "value": "e-scooter",
+          "mentions": 1
+        },
+        {
+          "value": "pink electric scooter",
+          "mentions": 1
+        }
+      ],
+      "attributes": {
+        "color": [
+          {
+            "value": "pink",
+            "mentions": 1,
+            "pose_ids": [
+              53
+            ]
+          }
+        ]
+      },
+      "observation_count": 11,
+      "mention_count": 11,
+      "support_ratio": 0.275,
+      "pose_ids": [
+        4,
+        11,
+        50,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        81
+      ],
+      "explicit_counts": [],
+      "salience": "high",
+      "background": false,
+      "question_eligible": true
+    },
+    {
+      "id": "uav_01:object:bicycle",
+      "type": "semantic_landmark_or_category",
+      "label": "bicycle",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [
+        {
+          "value": "e-bike",
+          "mentions": 1
+        }
+      ],
+      "attributes": {},
+      "observation_count": 1,
+      "mention_count": 1,
+      "support_ratio": 0.025,
+      "pose_ids": [
+        11
+      ],
+      "explicit_counts": [],
+      "salience": "medium",
+      "background": false,
+      "question_eligible": true
+    },
+    {
+      "id": "uav_01:object:laptop",
+      "type": "semantic_landmark_or_category",
+      "label": "laptop",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [],
+      "attributes": {
+        "state": [
+          {
+            "value": "open",
+            "mentions": 3,
+            "pose_ids": [
+              33,
+              56,
+              58
+            ]
+          }
+        ]
+      },
+      "observation_count": 3,
+      "mention_count": 3,
+      "support_ratio": 0.075,
+      "pose_ids": [
+        33,
+        56,
+        58
+      ],
+      "explicit_counts": [],
+      "salience": "high",
+      "background": false,
+      "question_eligible": true
+    },
+    {
+      "id": "uav_01:object:backpack",
+      "type": "semantic_landmark_or_category",
+      "label": "backpack",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [],
+      "attributes": {
+        "color": [
+          {
+            "value": "black",
+            "mentions": 1,
+            "pose_ids": [
+              58
+            ]
+          }
+        ]
+      },
+      "observation_count": 1,
+      "mention_count": 1,
+      "support_ratio": 0.025,
+      "pose_ids": [
+        58
+      ],
+      "explicit_counts": [],
+      "salience": "high",
+      "background": false,
+      "question_eligible": true
+    },
+    {
+      "id": "uav_01:object:university_shirt",
+      "type": "semantic_landmark_or_category",
+      "label": "university shirt",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [
+        {
+          "value": "green shirt",
+          "mentions": 1
+        }
+      ],
+      "attributes": {
+        "color": [
+          {
+            "value": "green",
+            "mentions": 5,
+            "pose_ids": [
+              38,
+              39,
+              40,
+              41,
+              67
+            ]
+          }
+        ],
+        "text": [
+          {
+            "value": "MEDIPOL UNIVERSITY",
+            "mentions": 5,
+            "pose_ids": [
+              38,
+              39,
+              40,
+              41,
+              67
+            ]
+          }
+        ]
+      },
+      "observation_count": 5,
+      "mention_count": 5,
+      "support_ratio": 0.125,
+      "pose_ids": [
+        38,
+        39,
+        40,
+        41,
+        67
+      ],
+      "explicit_counts": [],
+      "salience": "high",
+      "background": false,
+      "question_eligible": true
+    },
+    {
+      "id": "uav_01:object:no_crossing_sign",
+      "type": "semantic_landmark_or_category",
+      "label": "no crossing sign",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [],
+      "attributes": {
+        "text": [
+          {
+            "value": "NO CROSSING",
+            "mentions": 4,
+            "pose_ids": [
+              36,
+              37,
+              65,
+              66
+            ]
+          }
+        ]
+      },
+      "observation_count": 4,
+      "mention_count": 4,
+      "support_ratio": 0.1,
+      "pose_ids": [
+        36,
+        37,
+        65,
+        66
+      ],
+      "explicit_counts": [],
+      "salience": "high",
+      "background": false,
+      "question_eligible": true
+    },
+    {
+      "id": "uav_01:object:dji_equipment_case",
+      "type": "semantic_landmark_or_category",
+      "label": "DJI equipment case",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [
+        {
+          "value": "hard equipment case",
+          "mentions": 1
+        }
+      ],
+      "attributes": {
+        "color": [
+          {
+            "value": "black and gray",
+            "mentions": 1,
+            "pose_ids": [
+              65
+            ]
+          }
+        ],
+        "text": [
+          {
+            "value": "DJI",
+            "mentions": 1,
+            "pose_ids": [
+              65
+            ]
+          }
+        ]
+      },
+      "observation_count": 1,
+      "mention_count": 1,
+      "support_ratio": 0.025,
+      "pose_ids": [
+        65
+      ],
+      "explicit_counts": [],
+      "salience": "high",
+      "background": false,
+      "question_eligible": true
+    },
+    {
+      "id": "uav_01:object:equipment_case",
+      "type": "semantic_landmark_or_category",
+      "label": "equipment case",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [],
+      "attributes": {
+        "color": [
+          {
+            "value": "black",
+            "mentions": 1,
+            "pose_ids": [
+              34
+            ]
+          }
+        ],
+        "text": [
+          {
+            "value": "UP",
+            "mentions": 1,
+            "pose_ids": [
+              34
+            ]
+          }
+        ]
+      },
+      "observation_count": 1,
+      "mention_count": 1,
+      "support_ratio": 0.025,
+      "pose_ids": [
+        34
+      ],
+      "explicit_counts": [],
+      "salience": "medium",
+      "background": false,
+      "question_eligible": true
+    },
+    {
+      "id": "uav_01:object:opening_hours_sign",
+      "type": "semantic_landmark_or_category",
+      "label": "opening-hours sign",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [],
+      "attributes": {
+        "text": [
+          {
+            "value": "08:00-22:00",
+            "mentions": 2,
+            "pose_ids": [
+              57,
+              59
+            ]
+          }
+        ]
+      },
+      "observation_count": 2,
+      "mention_count": 2,
+      "support_ratio": 0.05,
+      "pose_ids": [
+        57,
+        59
+      ],
+      "explicit_counts": [],
+      "salience": "medium",
+      "background": false,
+      "question_eligible": true
+    },
+    {
+      "id": "uav_01:object:bench",
+      "type": "semantic_landmark_or_category",
+      "label": "bench",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [],
+      "attributes": {},
+      "observation_count": 3,
+      "mention_count": 3,
+      "support_ratio": 0.075,
+      "pose_ids": [
+        68,
+        69,
+        70
+      ],
+      "explicit_counts": [],
+      "salience": "medium",
+      "background": true,
+      "question_eligible": false
+    },
+    {
+      "id": "uav_01:object:streetlight",
+      "type": "semantic_landmark_or_category",
+      "label": "streetlight",
+      "identity_semantics": "category_or_landmark_cluster; not a guaranteed physical instance track",
+      "aliases": [],
+      "attributes": {},
+      "observation_count": 4,
+      "mention_count": 4,
+      "support_ratio": 0.1,
+      "pose_ids": [
+        53,
+        68,
+        69,
+        70
+      ],
+      "explicit_counts": [],
+      "salience": "medium",
+      "background": true,
+      "question_eligible": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "uav_01:edge:chair:on:wooden_deck",
+      "subject": "uav_01:object:chair",
+      "predicate": "on",
+      "object": "uav_01:object:wooden_deck",
+      "observation_count": 38,
+      "mention_count": 38,
+      "support_ratio": 0.95,
+      "pose_ids": [
+        4,
+        11,
+        18,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        74,
+        81,
+        88,
+        95,
+        102
+      ]
+    },
+    {
+      "id": "uav_01:edge:table:on:wooden_deck",
+      "subject": "uav_01:object:table",
+      "predicate": "on",
+      "object": "uav_01:object:wooden_deck",
+      "observation_count": 36,
+      "mention_count": 36,
+      "support_ratio": 0.9,
+      "pose_ids": [
+        11,
+        18,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        74,
+        81,
+        88,
+        95,
+        102
+      ]
+    },
+    {
+      "id": "uav_01:edge:umbrella:on:wooden_deck",
+      "subject": "uav_01:object:umbrella",
+      "predicate": "on",
+      "object": "uav_01:object:wooden_deck",
+      "observation_count": 39,
+      "mention_count": 39,
+      "support_ratio": 0.975,
+      "pose_ids": [
+        4,
+        11,
+        18,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        50,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        74,
+        81,
+        88,
+        95,
+        102
+      ]
+    },
+    {
+      "id": "uav_01:edge:wooden_deck:next_to:glass_building",
+      "subject": "uav_01:object:wooden_deck",
+      "predicate": "next_to",
+      "object": "uav_01:object:glass_building",
+      "observation_count": 40,
+      "mention_count": 40,
+      "support_ratio": 1.0,
+      "pose_ids": [
+        4,
+        11,
+        18,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        50,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        74,
+        81,
+        88,
+        95,
+        102
+      ]
+    },
+    {
+      "id": "uav_01:edge:wooden_deck:near:river",
+      "subject": "uav_01:object:wooden_deck",
+      "predicate": "near",
+      "object": "uav_01:object:river",
+      "observation_count": 30,
+      "mention_count": 30,
+      "support_ratio": 0.75,
+      "pose_ids": [
+        18,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        74,
+        81,
+        88,
+        95,
+        102
+      ]
+    },
+    {
+      "id": "uav_01:edge:riverside_path:along:river",
+      "subject": "uav_01:object:riverside_path",
+      "predicate": "along",
+      "object": "uav_01:object:river",
+      "observation_count": 26,
+      "mention_count": 26,
+      "support_ratio": 0.65,
+      "pose_ids": [
+        18,
+        25,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        74,
+        81
+      ]
+    },
+    {
+      "id": "uav_01:edge:laptop:on:table",
+      "subject": "uav_01:object:laptop",
+      "predicate": "on",
+      "object": "uav_01:object:table",
+      "observation_count": 3,
+      "mention_count": 3,
+      "support_ratio": 0.075,
+      "pose_ids": [
+        33,
+        56,
+        58
+      ]
+    },
+    {
+      "id": "uav_01:edge:backpack:on:table",
+      "subject": "uav_01:object:backpack",
+      "predicate": "on",
+      "object": "uav_01:object:table",
+      "observation_count": 1,
+      "mention_count": 1,
+      "support_ratio": 0.025,
+      "pose_ids": [
+        58
+      ]
+    },
+    {
+      "id": "uav_01:edge:university_shirt:on:railing",
+      "subject": "uav_01:object:university_shirt",
+      "predicate": "on",
+      "object": "uav_01:object:railing",
+      "observation_count": 5,
+      "mention_count": 5,
+      "support_ratio": 0.125,
+      "pose_ids": [
+        38,
+        39,
+        40,
+        41,
+        67
+      ]
+    },
+    {
+      "id": "uav_01:edge:no_crossing_sign:attached_to:railing",
+      "subject": "uav_01:object:no_crossing_sign",
+      "predicate": "attached_to",
+      "object": "uav_01:object:railing",
+      "observation_count": 4,
+      "mention_count": 4,
+      "support_ratio": 0.1,
+      "pose_ids": [
+        36,
+        37,
+        65,
+        66
+      ]
+    },
+    {
+      "id": "uav_01:edge:dji_equipment_case:on:table",
+      "subject": "uav_01:object:dji_equipment_case",
+      "predicate": "on",
+      "object": "uav_01:object:table",
+      "observation_count": 1,
+      "mention_count": 1,
+      "support_ratio": 0.025,
+      "pose_ids": [
+        65
+      ]
+    },
+    {
+      "id": "uav_01:edge:equipment_case:on:table",
+      "subject": "uav_01:object:equipment_case",
+      "predicate": "on",
+      "object": "uav_01:object:table",
+      "observation_count": 1,
+      "mention_count": 1,
+      "support_ratio": 0.025,
+      "pose_ids": [
+        34
+      ]
+    },
+    {
+      "id": "uav_01:edge:electric_scooter:near:glass_building",
+      "subject": "uav_01:object:electric_scooter",
+      "predicate": "near",
+      "object": "uav_01:object:glass_building",
+      "observation_count": 10,
+      "mention_count": 10,
+      "support_ratio": 0.25,
+      "pose_ids": [
+        4,
+        11,
+        50,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "pose_id": 4,
+      "group_id": "drone_01_pose_000004",
+      "timestamp": 3.467,
+      "observer_pose": {
+        "x": -1.6089976362835863,
+        "y": -0.02010539935846234,
+        "z": -0.11641426426887636,
+        "yaw": 3.1379057229371683
+      },
+      "caption_sha256": "9f2441f841b6c294354f8e07d8204932449a9d575df4118f01c072d176264db2"
+    },
+    {
+      "pose_id": 11,
+      "group_id": "drone_01_pose_000011",
+      "timestamp": 10.933,
+      "observer_pose": {
+        "x": -1.1340165310282782,
+        "y": -0.11109847931463368,
+        "z": -0.4427947042970902,
+        "yaw": 3.1403369145287243
+      },
+      "caption_sha256": "e5207ff58045685d093bda13a67d6934e0b86f6f495861456ecb1e45a6b19335"
+    },
+    {
+      "pose_id": 18,
+      "group_id": "drone_01_pose_000018",
+      "timestamp": 17.867,
+      "observer_pose": {
+        "x": -0.40411639549729017,
+        "y": 0.028455145615257693,
+        "z": -1.4093015067653631,
+        "yaw": -3.14118870373302
+      },
+      "caption_sha256": "d2c8cbe8417a74164de63cd57293c2039eba44b507952f2e5c960d773674c6a8"
+    },
+    {
+      "pose_id": 25,
+      "group_id": "drone_01_pose_000025",
+      "timestamp": 24.2,
+      "observer_pose": {
+        "x": 0.31622041393926015,
+        "y": 0.028467332632610864,
+        "z": -2.0163607469527074,
+        "yaw": -3.140414611270802
+      },
+      "caption_sha256": "139e03e0dc99fdbdc3a268eb316ffd556dbb39df3a9e77e1eb204e37e4e959b5"
+    },
+    {
+      "pose_id": 32,
+      "group_id": "drone_01_pose_000032",
+      "timestamp": 31.0,
+      "observer_pose": {
+        "x": 0.9704644083116845,
+        "y": 0.028548588210116743,
+        "z": -1.3330486040079412,
+        "yaw": -3.14111318597754
+      },
+      "caption_sha256": "1b4ee0eeac3c1c53ba710aaab6497f0618a986cf7c7aa986ca47ef9f64f1051a"
+    },
+    {
+      "pose_id": 33,
+      "group_id": "drone_01_pose_000033",
+      "timestamp": 32.0,
+      "observer_pose": {
+        "x": 1.0486586751085152,
+        "y": 0.037316672586165556,
+        "z": -1.2151325697574675,
+        "yaw": -3.138877942454315
+      },
+      "caption_sha256": "4d80bfd730b725ce9e45cb36ebfdfb0b4f7272d70a24891a05bd158e916b70a9"
+    },
+    {
+      "pose_id": 34,
+      "group_id": "drone_01_pose_000034",
+      "timestamp": 33.0,
+      "observer_pose": {
+        "x": 1.1654126537817358,
+        "y": 0.030919131681297674,
+        "z": -1.1177452729536819,
+        "yaw": -3.1394644954234097
+      },
+      "caption_sha256": "385cf5cdcb4b12eb6bcf3d260a6c0834f6b660dee89b5fe684f9e1c390b08044"
+    },
+    {
+      "pose_id": 35,
+      "group_id": "drone_01_pose_000035",
+      "timestamp": 34.033,
+      "observer_pose": {
+        "x": 1.2827196537892667,
+        "y": 0.037852232691835797,
+        "z": -0.9818185778022692,
+        "yaw": -3.1384121743287445
+      },
+      "caption_sha256": "379c85baf099f31b8179189b8bfe8ecff779e4a0831b463f153b2f62653f46c2"
+    },
+    {
+      "pose_id": 36,
+      "group_id": "drone_01_pose_000036",
+      "timestamp": 35.3,
+      "observer_pose": {
+        "x": 1.3952987661128817,
+        "y": 0.03722144846602815,
+        "z": -0.8318222369671227,
+        "yaw": -3.1388469451937477
+      },
+      "caption_sha256": "09a3f2232feb23b7cde542b12b0a24d237776d062fa95bf1721440ded87af781"
+    },
+    {
+      "pose_id": 37,
+      "group_id": "drone_01_pose_000037",
+      "timestamp": 36.0,
+      "observer_pose": {
+        "x": 1.452501704433949,
+        "y": 0.050806531091951435,
+        "z": -0.7527422364100875,
+        "yaw": -3.13828531169818
+      },
+      "caption_sha256": "7e3ae82e2d4c078933285a20201ac9237fc59b0ff6b3d50f04ad08bd39361651"
+    },
+    {
+      "pose_id": 38,
+      "group_id": "drone_01_pose_000038",
+      "timestamp": 37.9,
+      "observer_pose": {
+        "x": 1.6875255032589553,
+        "y": 0.02990797407575263,
+        "z": -0.4205417564230909,
+        "yaw": -3.1399849087528624
+      },
+      "caption_sha256": "f40c52e55000f3dade3627c7782a0b13481dfbb3a97f8315e008f5a8d8650d42"
+    },
+    {
+      "pose_id": 39,
+      "group_id": "drone_01_pose_000039",
+      "timestamp": 38.767,
+      "observer_pose": {
+        "x": 1.7583136449229966,
+        "y": 0.0344082359862643,
+        "z": -0.39940602768737943,
+        "yaw": -3.139975214485775
+      },
+      "caption_sha256": "fcb462fadbf86a0436b665daaf752bfbcb5ccf288b67a914126389f7332d96d6"
+    },
+    {
+      "pose_id": 40,
+      "group_id": "drone_01_pose_000040",
+      "timestamp": 39.433,
+      "observer_pose": {
+        "x": 1.7641696442992802,
+        "y": 0.03526740113829718,
+        "z": -0.3674918120874344,
+        "yaw": 3.141583839316361
+      },
+      "caption_sha256": "ffe3e9ac26826eaf2df6152f3667baf281491b8c86c497fe879b0fad75d6d7b3"
+    },
+    {
+      "pose_id": 41,
+      "group_id": "drone_01_pose_000041",
+      "timestamp": 40.0,
+      "observer_pose": {
+        "x": 1.8039494632148259,
+        "y": 0.030574674613191855,
+        "z": -0.3180682504104624,
+        "yaw": 3.1413682351904137
+      },
+      "caption_sha256": "46f7c7138f172b22da95f839a23720ccbf4b5a558ba6df0c0829f692a95834fc"
+    },
+    {
+      "pose_id": 42,
+      "group_id": "drone_01_pose_000042",
+      "timestamp": 41.833,
+      "observer_pose": {
+        "x": 1.9479541006442285,
+        "y": 0.04237384479217532,
+        "z": -0.21005818123442577,
+        "yaw": -3.1411070128887424
+      },
+      "caption_sha256": "d0a853d687948a745aacb446902d58fa8a84e168ca3a1e3070b558f067b51745"
+    },
+    {
+      "pose_id": 43,
+      "group_id": "drone_01_pose_000043",
+      "timestamp": 42.033,
+      "observer_pose": {
+        "x": 1.9442818585708626,
+        "y": 0.04499830671327143,
+        "z": -0.20937075246038672,
+        "yaw": 3.1414379554306184
+      },
+      "caption_sha256": "2a436cb74bd2327803f672d674e9a3402c656df75a6f852c2da3c4a1a05e2c7a"
+    },
+    {
+      "pose_id": 50,
+      "group_id": "drone_01_pose_000050",
+      "timestamp": 49.933,
+      "observer_pose": {
+        "x": -1.5024968965329197,
+        "y": 0.04470804465122569,
+        "z": 0.153714429722686,
+        "yaw": -3.139594336557063
+      },
+      "caption_sha256": "596f40eddaf1c838ace909f1a10fdb2b183e1edb8dee5b986a86d59309fc2ea0"
+    },
+    {
+      "pose_id": 53,
+      "group_id": "drone_01_pose_000053",
+      "timestamp": 52.933,
+      "observer_pose": {
+        "x": -1.0316056411198748,
+        "y": 0.04818426747787985,
+        "z": -0.12271364423659192,
+        "yaw": -3.139220619302905
+      },
+      "caption_sha256": "10ecc85eacb8f25d366ea8cc6df0db0403e1f1e20d58f084e3d3dd88da89cff4"
+    },
+    {
+      "pose_id": 54,
+      "group_id": "drone_01_pose_000054",
+      "timestamp": 53.867,
+      "observer_pose": {
+        "x": -0.8116706315528757,
+        "y": 0.048830187721797924,
+        "z": -0.25345772965178814,
+        "yaw": -3.140085209626681
+      },
+      "caption_sha256": "11be1f3b57d52e4a29dafcb7bcdeaab0cf193782fd28a5801878f7c6ccfea8e0"
+    },
+    {
+      "pose_id": 55,
+      "group_id": "drone_01_pose_000055",
+      "timestamp": 54.933,
+      "observer_pose": {
+        "x": -0.5231805665838123,
+        "y": 0.04931818695374571,
+        "z": -0.4264601208513942,
+        "yaw": -3.140656087080309
+      },
+      "caption_sha256": "50a219d5f996757cb2a7f2fb5765974cce822762a862f871ee90cd5251ca6a62"
+    },
+    {
+      "pose_id": 56,
+      "group_id": "drone_01_pose_000056",
+      "timestamp": 55.867,
+      "observer_pose": {
+        "x": -0.2655449391676793,
+        "y": 0.04826187073517357,
+        "z": -0.5893167255087985,
+        "yaw": -3.1396559825431827
+      },
+      "caption_sha256": "7bc08052469580b2ac0664a4b49ea40afb9cc62c60f2f9c93cda78fb0a854c36"
+    },
+    {
+      "pose_id": 57,
+      "group_id": "drone_01_pose_000057",
+      "timestamp": 56.933,
+      "observer_pose": {
+        "x": 0.0214085250475613,
+        "y": 0.05141136753397149,
+        "z": -0.7700705373400658,
+        "yaw": -3.136975872495002
+      },
+      "caption_sha256": "dc97f30627c8785605aaf87680ca75ff8d6fdb5b901d6a857589678731c193ac"
+    },
+    {
+      "pose_id": 58,
+      "group_id": "drone_01_pose_000058",
+      "timestamp": 57.0,
+      "observer_pose": {
+        "x": 0.047167291763296815,
+        "y": 0.049895274748203405,
+        "z": -0.7882822677057235,
+        "yaw": -3.138788840350359
+      },
+      "caption_sha256": "4e6420c3c4e4f9c6978725a844d4921d1789097c56bece3867ab875cb337e222"
+    },
+    {
+      "pose_id": 59,
+      "group_id": "drone_01_pose_000059",
+      "timestamp": 58.333,
+      "observer_pose": {
+        "x": 0.37442617094080943,
+        "y": 0.051945471717869396,
+        "z": -1.038928083609538,
+        "yaw": -3.138426359721617
+      },
+      "caption_sha256": "7e55ac0dfb17d6a5de9565e497a6845eb800d3f79ac38f2d1f72ab15efb78d2b"
+    },
+    {
+      "pose_id": 60,
+      "group_id": "drone_01_pose_000060",
+      "timestamp": 59.8,
+      "observer_pose": {
+        "x": 0.728433600350805,
+        "y": 0.05421750512763601,
+        "z": -1.3206067369132595,
+        "yaw": -3.141177921944637
+      },
+      "caption_sha256": "efaa9b843acb5db48d14ef3dd592d65dcd1c3b9a8c87dc7f29010bdcf3bd1537"
+    },
+    {
+      "pose_id": 61,
+      "group_id": "drone_01_pose_000061",
+      "timestamp": 60.067,
+      "observer_pose": {
+        "x": 0.7911456548761707,
+        "y": 0.05487553484733415,
+        "z": -1.3636526301188643,
+        "yaw": 3.1412425584387136
+      },
+      "caption_sha256": "da34253747e702f3cfabc6aab1fd532104c02f9528b8b39e64fed594848bb1ff"
+    },
+    {
+      "pose_id": 62,
+      "group_id": "drone_01_pose_000062",
+      "timestamp": 61.0,
+      "observer_pose": {
+        "x": 0.9843539531219098,
+        "y": 0.05453094951492998,
+        "z": -1.4030525227100967,
+        "yaw": 3.138982978520556
+      },
+      "caption_sha256": "2d6fee2baed7ce7938fafeb10dae1eb9808751c0b1f92d0013c5ed7228466813"
+    },
+    {
+      "pose_id": 63,
+      "group_id": "drone_01_pose_000063",
+      "timestamp": 62.0,
+      "observer_pose": {
+        "x": 1.1555489576798639,
+        "y": 0.05561988490031955,
+        "z": -1.2905980104148234,
+        "yaw": 3.1398846009146335
+      },
+      "caption_sha256": "0ee308e97f9a995682cc4230b32bdc03de5007d3bef99f6b1885e558f7a5b420"
+    },
+    {
+      "pose_id": 64,
+      "group_id": "drone_01_pose_000064",
+      "timestamp": 63.0,
+      "observer_pose": {
+        "x": 1.3118630078823692,
+        "y": 0.062595839945355,
+        "z": -1.1309818829333012,
+        "yaw": 3.1406275195143833
+      },
+      "caption_sha256": "7ce0e828b3612641d2127e990977a2c933473cc1ecd2fe7f182fa25ad558239a"
+    },
+    {
+      "pose_id": 65,
+      "group_id": "drone_01_pose_000065",
+      "timestamp": 64.0,
+      "observer_pose": {
+        "x": 1.4361295663540397,
+        "y": 0.06301686705808485,
+        "z": -0.9373043157175871,
+        "yaw": -3.141224629091836
+      },
+      "caption_sha256": "174e581cb88ec31598e0fc66e392029c8d1312cb2788ec6018fef1b3e53fb307"
+    },
+    {
+      "pose_id": 66,
+      "group_id": "drone_01_pose_000066",
+      "timestamp": 65.267,
+      "observer_pose": {
+        "x": 1.597165093874131,
+        "y": 0.061231586080939704,
+        "z": -0.7260182740475856,
+        "yaw": -3.139876137497108
+      },
+      "caption_sha256": "7e30c9a47c9d30ece8ee7d8f745415cb9b1b48e021f7d9734413658d8046d65a"
+    },
+    {
+      "pose_id": 67,
+      "group_id": "drone_01_pose_000067",
+      "timestamp": 66.933,
+      "observer_pose": {
+        "x": 1.7590362084729425,
+        "y": 0.0649224166897604,
+        "z": -0.49965720485501386,
+        "yaw": -3.1388308716720545
+      },
+      "caption_sha256": "034f3f9aceb8546ce49f157a5aec62fcce9f808026cddfec1a71d1c01ed59a90"
+    },
+    {
+      "pose_id": 68,
+      "group_id": "drone_01_pose_000068",
+      "timestamp": 67.933,
+      "observer_pose": {
+        "x": 1.8603297037118809,
+        "y": 0.04228639997611905,
+        "z": -0.3897070552014159,
+        "yaw": -3.139770756837867
+      },
+      "caption_sha256": "f0e7adcf24517d9e074e1d7b76e49e6c768d43f2dd982e7cd49fa8dc8ffd99de"
+    },
+    {
+      "pose_id": 69,
+      "group_id": "drone_01_pose_000069",
+      "timestamp": 68.0,
+      "observer_pose": {
+        "x": 1.868978918410091,
+        "y": 0.055800447637228245,
+        "z": -0.38112502226328093,
+        "yaw": -3.1392740535529997
+      },
+      "caption_sha256": "096d28aca6cb3cc2af51a7b1886e9b3d1e2f29cc546c9a68da865f1fd69ae330"
+    },
+    {
+      "pose_id": 70,
+      "group_id": "drone_01_pose_000070",
+      "timestamp": 69.733,
+      "observer_pose": {
+        "x": 2.386015224147772,
+        "y": 0.06604066598679337,
+        "z": -0.2782661681674079,
+        "yaw": -3.1371800998069057
+      },
+      "caption_sha256": "561e180e3a8bc39b7c1fefaf86830915dc3c4a874d0bf2843406fa52d0600362"
+    },
+    {
+      "pose_id": 74,
+      "group_id": "drone_01_pose_000074",
+      "timestamp": 73.8,
+      "observer_pose": {
+        "x": 2.5534853320407045,
+        "y": 0.057605796017278665,
+        "z": -1.364351987569528,
+        "yaw": 3.1415637244348895
+      },
+      "caption_sha256": "6fd10a6409c8b8c9d8cc8dfe49bb7a540a0794255f1a1fa0fe76ccbdc10757ec"
+    },
+    {
+      "pose_id": 81,
+      "group_id": "drone_01_pose_000081",
+      "timestamp": 80.933,
+      "observer_pose": {
+        "x": 0.8453139364656952,
+        "y": 0.03777496889467136,
+        "z": -2.0743342732660075,
+        "yaw": -3.1373466273237804
+      },
+      "caption_sha256": "2da4f6bc465a14b426a522743dc30e27ead796f41dfc901ad227203045d34d32"
+    },
+    {
+      "pose_id": 88,
+      "group_id": "drone_01_pose_000088",
+      "timestamp": 87.933,
+      "observer_pose": {
+        "x": -0.8614483733355596,
+        "y": -0.06904494843897599,
+        "z": -1.083013862962733,
+        "yaw": -3.1395084197743692
+      },
+      "caption_sha256": "fc51c2a521ac66ba5bcedcba0c534f7d92f7ced2f862e9b55e04c03dcfe654b7"
+    },
+    {
+      "pose_id": 95,
+      "group_id": "drone_01_pose_000095",
+      "timestamp": 94.2,
+      "observer_pose": {
+        "x": -0.861636076319013,
+        "y": -0.06950473398610418,
+        "z": -1.0875458985606488,
+        "yaw": -3.139447407531398
+      },
+      "caption_sha256": "dd38d62bbed956d186116cb3b3a1cf8ac6e5f7f2265ceb86d3053b04dfc4c4d8"
+    },
+    {
+      "pose_id": 102,
+      "group_id": "drone_01_pose_000102",
+      "timestamp": 101.2,
+      "observer_pose": {
+        "x": -0.8626043857352286,
+        "y": -0.07068813145682032,
+        "z": -1.0851352920035626,
+        "yaw": -3.139039842929062
+      },
+      "caption_sha256": "4adc5de7dba6b1bbea3edcfc09bc80bba2c0c59050b168bd1e726286f77ace3a"
+    }
+  ]
+}

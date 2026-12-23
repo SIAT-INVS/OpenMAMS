@@ -1,10 +1,12 @@
-"""Ground truth stays outside the agent; Where uses XY distance <= 50 m."""
+"""Ground truth stays outside the agent. Where uses XY distance in meters."""
 from collections import Counter
 import hashlib
 import json
 import math
 from pathlib import Path
 import re
+
+DEFAULT_THRESHOLD_M = 50.0
 
 
 def numeric_xy(value):
@@ -17,13 +19,20 @@ def load_questions(path):
     if not isinstance(items, list) or not items:
         raise ValueError("Questions must be a nonempty JSON list")
     seen = set()
+    thresholds = set()
     for q in items:
         if not isinstance(q.get("id"), str) or q["id"] in seen or not q.get("question", "").strip():
             raise ValueError("Questions need distinct string IDs and nonempty question text")
         seen.add(q["id"])
         if q["type"] == "where":
             if not numeric_xy(q["answer"]):
-                raise ValueError("Where answer must contain object ground-truth [x, y]")
+                raise ValueError("Where answer must contain ground-truth [x, y]")
+            threshold = q.get("threshold_m", DEFAULT_THRESHOLD_M)
+            if type(threshold) not in (int, float) or not math.isfinite(threshold) or threshold <= 0:
+                raise ValueError("threshold_m must be finite and positive")
+            thresholds.add(threshold)
+            if len(thresholds) > 1:
+                raise ValueError("Use one threshold_m across all Where questions")
         elif q["type"] == "exact":
             if q["answer"] not in ("YES", "NO"):
                 raise ValueError("Presence answer must be YES or NO")
@@ -41,9 +50,10 @@ def score(question, answer):
     if kind == "where":
         position = answer.get("position")
         distance = math.hypot(position[0] - truth[0], position[1] - truth[1]) if numeric_xy(position) else None
-        return {"correct": distance is not None and distance <= 50.0,
+        threshold = question.get("threshold_m", DEFAULT_THRESHOLD_M)
+        return {"correct": distance is not None and distance <= threshold,
                 "predicted_xy": list(position[:2]) if distance is not None else None,
-                "distance_m": distance, "threshold_m": 50.0}
+                "distance_m": distance, "threshold_m": threshold}
     if kind == "exact":
         binary = str(answer.get("binary") or "").strip().upper()
         if binary not in ("YES", "NO"):
@@ -63,7 +73,9 @@ def evaluate(qa, path, output, timeout=90):
     if output.exists():
         raise FileExistsError(output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    report = {"completed": False, "allowed_uavs": qa.uavs, "location_threshold_m": 50.0,
+    threshold = next((q.get("threshold_m", DEFAULT_THRESHOLD_M) for q in questions
+                      if q["type"] == "where"), DEFAULT_THRESHOLD_M)
+    report = {"completed": False, "allowed_uavs": qa.uavs, "location_threshold_m": threshold,
               "uav_scoring": "exact set of explicitly named observed UAVs",
               "question_counts": dict(Counter(q["type"] for q in questions)),
               "db_sha256_before": hashlib.sha256(qa.db.read_bytes()).hexdigest(),

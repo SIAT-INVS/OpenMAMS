@@ -1,0 +1,39 @@
+{
+  "completed": true,
+  "collection": "memory",
+  "time_offset": 1767225600.0,
+  "uavs": [
+    1,
+    2,
+    3
+  ],
+  "memories": 120,
+  "memories_per_uav": {
+    "1": 40,
+    "2": 40,
+    "3": 40
+  },
+  "embedding": {
+    "provider": "huggingface",
+    "model": "mixedbread-ai/mxbai-embed-large-v1",
+    "device": "cpu"
+  },
+  "input_sha256": "38e8bbadead5c13915b721691d4d28df3b9d243e90ebdb6b84868201d5424eb7",
+  "input": "captions/captions.jsonl",
+  "caption_field": "caption",
+  "position_schema": "[x, y, yaw_radians] in the local COLMAP frame",
+  "versions": {
+    "langchain-core": "1.0.1",
+    "langchain-ollama": "1.0.0",
+    "langchain-milvus": "0.2.2",
+    "langgraph": "1.0.1",
+    "langgraph-prebuilt": "1.0.1",
+    "langgraph-checkpoint": "3.0.0",
+    "langgraph-sdk": "0.2.9",
+    "pymilvus": "2.6.2",
+    "milvus-lite": "2.5.1",
+    "sentence-transformers": "5.1.2",
+    "torch": "2.9.0",
+    "transformers": "4.57.1"
+  }
+}

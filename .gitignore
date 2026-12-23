@@ -37,6 +37,7 @@ build/
 dist/
 third_party/
 *.db
+!/dataset/PMAS/qa/memory.db
 *.db.*
 *.log
 

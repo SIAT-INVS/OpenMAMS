@@ -1,0 +1,162 @@
+[
+  {
+    "id": "q01",
+    "question": "Was a green shirt observed?",
+    "type": "exact",
+    "answer": "YES"
+  },
+  {
+    "id": "q02",
+    "question": "Was a glass door observed?",
+    "type": "exact",
+    "answer": "YES"
+  },
+  {
+    "id": "q03",
+    "question": "Was a minivan observed?",
+    "type": "exact",
+    "answer": "YES"
+  },
+  {
+    "id": "q04",
+    "question": "Was a yellow bicycle observed?",
+    "type": "exact",
+    "answer": "YES"
+  },
+  {
+    "id": "q05",
+    "question": "Were three cups observed?",
+    "type": "exact",
+    "answer": "YES"
+  },
+  {
+    "id": "q06",
+    "question": "Was a laptop observed?",
+    "type": "exact",
+    "answer": "YES"
+  },
+  {
+    "id": "q07",
+    "question": "Was a trash bin observed?",
+    "type": "exact",
+    "answer": "YES"
+  },
+  {
+    "id": "q08",
+    "question": "Was a river observed?",
+    "type": "exact",
+    "answer": "YES"
+  },
+  {
+    "id": "q09",
+    "question": "Was a signboard observed?",
+    "type": "exact",
+    "answer": "YES"
+  },
+  {
+    "id": "q10",
+    "question": "Was a DJI case observed?",
+    "type": "exact",
+    "answer": "YES"
+  },
+  {
+    "id": "q11",
+    "question": "Where was the green shirt observed? Return the observing camera's [x, y] coordinates.",
+    "type": "where",
+    "answer": [
+      1.6875255032589553,
+      0.02990797407575263
+    ],
+    "threshold_m": 1
+  },
+  {
+    "id": "q12",
+    "question": "Where was the glass door observed? Return the observing camera's [x, y] coordinates.",
+    "type": "where",
+    "answer": [
+      0.536617044293731,
+      -0.02138663524456552
+    ],
+    "threshold_m": 1
+  },
+  {
+    "id": "q13",
+    "question": "Where was the minivan observed? Return the observing camera's [x, y] coordinates.",
+    "type": "where",
+    "answer": [
+      3.682931637089453,
+      -0.07186531556012898
+    ],
+    "threshold_m": 1
+  },
+  {
+    "id": "q14",
+    "question": "Where was the yellow bicycle observed? Return the observing camera's [x, y] coordinates.",
+    "type": "where",
+    "answer": [
+      1.7850614610479671,
+      -0.03132688552266816
+    ],
+    "threshold_m": 1
+  },
+  {
+    "id": "q15",
+    "question": "Where were the three cups observed? Return the observing camera's [x, y] coordinates.",
+    "type": "where",
+    "answer": [
+      -0.2909031899584711,
+      0.06312324898438859
+    ],
+    "threshold_m": 1
+  },
+  {
+    "id": "q16",
+    "question": "Where was the laptop observed? Return the observing camera's [x, y] coordinates.",
+    "type": "where",
+    "answer": [
+      0.047167291763296815,
+      0.049895274748203405
+    ],
+    "threshold_m": 1
+  },
+  {
+    "id": "q17",
+    "question": "Where was the trash bin observed? Return the observing camera's [x, y] coordinates.",
+    "type": "where",
+    "answer": [
+      -2.941770389009995,
+      0.021876509881930017
+    ],
+    "threshold_m": 1
+  },
+  {
+    "id": "q18",
+    "question": "Where was the river observed? Return the observing camera's [x, y] coordinates.",
+    "type": "where",
+    "answer": [
+      1.6875255032589553,
+      0.02990797407575263
+    ],
+    "threshold_m": 1
+  },
+  {
+    "id": "q19",
+    "question": "Where was the signboard observed? Return the observing camera's [x, y] coordinates.",
+    "type": "where",
+    "answer": [
+      0.536617044293731,
+      -0.02138663524456552
+    ],
+    "threshold_m": 1
+  },
+  {
+    "id": "q20",
+    "question": "Where was the DJI case observed? Return the observing camera's [x, y] coordinates.",
+    "type": "where",
+    "answer": [
+      1.4361295663540397,
+      0.06301686705808485
+    ],
+    "threshold_m": 1
+  }
+]
