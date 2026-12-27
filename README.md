@@ -42,12 +42,8 @@ experimental results, and system demonstrations are on the [project website](htt
 | `uav_data_recorder/` | Synchronized CARLA RGB images, camera poses, routes, and object ground truth | [UAV data recorder](#uav-data-recorder) |
 | `ntn/` | Satellite geometry, uplink/downlink scheduling, and FIFO image-delivery replay | [Satellite backhaul](#satellite-backhaul) |
 | `multi_agent_question_answering/` | Multi-UAV memory construction, spatiotemporal retrieval, and QA evaluation | [Multi-agent QA](#multi-agent-question-answering) |
-| [`resource_allocation/`](resource_allocation/) | MemCen UAV selection and transmit power allocation with PSO, enumeration and four baselines | [Run the benchmark](resource_allocation/README.md#quick-start) |
-| [`dataset/pmas/`](dataset/pmas/) | Three-UAV memory database, 20 questions, COLMAP map, captions and scene graphs | [Evaluate PMAS](#evaluate-pmas) |
-
-OpenMAMS builds a shared memory from UAV recordings to answer questions about what each UAV observed.
-The PMAS benchmark uses [precomputed GAE scores](dataset/pmas/gae/gae_scores.json)
-for memory valuation and [QA measurements](dataset/pmas/qa/qa_table.json) for evaluation.
+| `resource_allocation/` | MemCen UAV selection and transmit power allocation with PSO, enumeration and four baselines | [Resource allocation](#resource-allocation) |
+| `dataset/pmas/` | Three-UAV memory database, 20 questions, COLMAP map, captions and scene graphs | [Evaluate PMAS](#evaluate-pmas) |
 
 ## Installation
 
@@ -323,6 +319,33 @@ create `my_questions.json` with its own ground truth using the
 openmams-qa evaluate --db runs/my_memory/memory.db --uavs 1 \
   --questions my_questions.json --output runs/my_evaluation.json
 ```
+
+## Resource allocation
+
+The PMAS benchmark compares MemCen with SenCen, ComCen, FairCen and Remember
+over 20 three-UAV trials. MemCen uses [GAE scores](dataset/pmas/gae/gae_scores.json)
+to select UAVs and allocate transmit power under a shared power budget.
+After each trial, the benchmark looks up the [measured QA accuracy](dataset/pmas/qa/qa_table.json)
+for the memories available at the server.
+
+Run the default penalty successive optimization (PSO) solver on CPU from the
+repository root. The benchmark uses a separate Python environment and runs
+without CARLA or Ollama.
+
+```bash
+python3.11 -m venv resource_allocation/.venv
+resource_allocation/.venv/bin/python -m pip install -r resource_allocation/requirements.txt
+bash resource_allocation/run_pmas.sh
+```
+
+Use enumeration to reproduce Table VII and compare the Quality of Memory
+(QoM) achieved by both solvers on the same median channel.
+
+```bash
+bash resource_allocation/run_pmas.sh enumeration
+```
+
+See the [benchmark guide](resource_allocation/README.md#results) for output files and metrics.
 
 ## Sources and licenses
 
