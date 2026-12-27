@@ -27,7 +27,7 @@ Chengyang Li<sup>1</sup>, Yujie Wan<sup>2</sup>, Shuai Wang<sup>3</sup>, Kejiang
 
 <p align="center">
   <a href="https://siat-invs.github.io/OpenMAMS-project/assets/pmas-semantic-map.mp4">▶ Watch the full video</a> ·
-  <a href="dataset/PMAS/">PMAS dataset</a>
+  <a href="dataset/pmas/">PMAS dataset</a>
 </p>
 
 > OpenMAMS aggregates distributed UAV memories for long-horizon question answering. Our memory-centric framework measures what each candidate memory adds, then jointly selects UAVs and allocates transmit power under communication constraints.
@@ -42,11 +42,12 @@ experimental results, and system demonstrations are on the [project website](htt
 | `uav_data_recorder/` | Synchronized CARLA RGB images, camera poses, routes, and object ground truth | [UAV data recorder](#uav-data-recorder) |
 | `ntn/` | Satellite geometry, uplink/downlink scheduling, and FIFO image-delivery replay | [Satellite backhaul](#satellite-backhaul) |
 | `multi_agent_question_answering/` | Multi-UAV memory construction, spatiotemporal retrieval, and QA evaluation | [Multi-agent QA](#multi-agent-question-answering) |
-| [`dataset/PMAS/`](dataset/PMAS/) | Three-UAV memory database, 20 questions, COLMAP map, captions and scene graphs | [Evaluate PMAS](#evaluate-pmas) |
+| [`resource_allocation/`](resource_allocation/) | MemCen UAV selection and transmit power allocation with PSO, enumeration and four baselines | [Run the benchmark](resource_allocation/README.md#quick-start) |
+| [`dataset/pmas/`](dataset/pmas/) | Three-UAV memory database, 20 questions, COLMAP map, captions and scene graphs | [Evaluate PMAS](#evaluate-pmas) |
 
 OpenMAMS builds a shared memory from UAV recordings to answer questions about what each UAV observed.
-The paper's memory valuation, GAE and MemCen optimization
-implementations are outside the scope of this release.
+The PMAS benchmark uses [precomputed GAE scores](dataset/pmas/gae/gae_scores.json)
+for memory valuation and [QA measurements](dataset/pmas/qa/qa_table.json) for evaluation.
 
 ## Installation
 
@@ -285,7 +286,7 @@ builds a memory from delivered images, and writes `answer.json` and
 
 ### Evaluate PMAS
 
-The [Panoramic Multi-Agent System (PMAS) dataset](dataset/PMAS/) includes
+The [Panoramic Multi-Agent System (PMAS) dataset](dataset/pmas/) includes
 a Milvus Lite database with 120 captioned observations from three UAVs.
 Start [Ollama](https://ollama.com/download/linux) and run the following
 commands in the [activated environment](#installation).
@@ -300,7 +301,7 @@ Use a new output directory for each run. The script copies the database,
 retrieves memories for each of 20 questions, and saves answers and scores
 in `evaluation.json`. The CPU embedding model downloads on first use.
 PMAS runs without raw images, a VLM or NTN simulation.
-See [PMAS scoring](dataset/PMAS/README.md#qa-evaluation).
+See [PMAS scoring](dataset/pmas/README.md#qa-evaluation).
 
 ### Use your own recording
 

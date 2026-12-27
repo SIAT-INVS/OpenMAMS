@@ -1,0 +1,72 @@
+{
+  "payload_model": {
+    "multiplier": 10
+  },
+  "initial_images_per_m0_uav": 200,
+  "payloads": {
+    "1": {
+      "measured_num_images": 200,
+      "measured_bytes": 29901563
+    },
+    "2": {
+      "measured_num_images": 200,
+      "measured_bytes": 32551389
+    },
+    "3": {
+      "measured_num_images": 200,
+      "measured_bytes": 38517858
+    }
+  },
+  "reference_run": {
+    "receiver_colmap_xyz": [
+      0.0,
+      35.0,
+      0.0
+    ],
+    "colmap_scale_m_per_unit": 1.0,
+    "system_config": {
+      "B": 5000000.0,
+      "T_total": 200.0,
+      "P_max": 0.1,
+      "P_sum": 0.1,
+      "sigma2": 1e-13,
+      "beta": 10.0
+    },
+    "channel_config": {
+      "rx_antennas": 8,
+      "reference_power_gain": 1e-05,
+      "pathloss_exponent": 3.0,
+      "rician_k_db": 10.0,
+      "blockage_probability": 1.0,
+      "blockage_loss_db": 20.0,
+      "correlation_distance_m": 10.0,
+      "coherence_time_s": 0.5,
+      "slot_duration_s": 1.0,
+      "min_distance_m": 1.0
+    },
+    "trial_count": 20,
+    "channel_seed_base": 53000,
+    "m0_schedule": [
+      1,
+      3,
+      3,
+      1,
+      2,
+      1,
+      3,
+      3,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      3,
+      1
+    ]
+  }
+}

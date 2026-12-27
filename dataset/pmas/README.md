@@ -53,3 +53,12 @@ Join captions and graph observations by `group_id`. Caption `position`
 stores `[x, y, yaw]` in the COLMAP frame with yaw in radians and a separate
 `z`. Graph coordinates locate the observing camera. Observations include
 poses omitted from the trajectory CSV.
+
+## Resource allocation
+
+The [MemCen benchmark](../../resource_allocation/README.md) uses the 120
+caption positions to simulate channels. [Payloads and settings](resource_allocation/payloads.json)
+define the transmission requirements and trial schedule.
+[GAE scores](gae/gae_scores.json) provide the QoM weights for UAV selection.
+After the uploads, the [QA table](qa/qa_table.json) gives the measured
+accuracy for the resulting set of UAV memories.

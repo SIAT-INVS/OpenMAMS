@@ -1,0 +1,16 @@
+{
+  "description": "Each row represents the initial memory UAV. Each column represents the UAV that supplied the questions. GAE scores are fractions of 10 questions answered correctly using Top-5 retrieval.",
+  "qom_definition": "Quality of Memory (QoM) is 1 minus the GAE score for different UAVs. For the same UAV, QoM is always 0 because the server already has its memory.",
+  "row_m0_uav_ids": [1, 2, 3],
+  "column_question_uav_ids": [1, 2, 3],
+  "gae_scores": [
+    [0.9, 0.5, 0.6],
+    [0.3, 1.0, 0.5],
+    [0.6, 0.4, 1.0]
+  ],
+  "qom": [
+    [0.0, 0.5, 0.4],
+    [0.7, 0.0, 0.5],
+    [0.4, 0.6, 0.0]
+  ]
+}

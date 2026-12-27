@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
-sample="$root/dataset/PMAS/qa"
+sample="$root/dataset/pmas/qa"
 if [[ $# -ne 1 ]]; then
     echo "Usage: bash $0 NEW_OUTPUT_DIRECTORY" >&2
     exit 2

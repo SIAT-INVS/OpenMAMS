@@ -1,0 +1,141 @@
+{
+  "uav_universe": [
+    1,
+    2,
+    3
+  ],
+  "answer_model": "qwen3:30b-instruct",
+  "caption_model": "qwen3-vl:8b",
+  "embedding_model": "mixedbread-ai/mxbai-embed-large-v1",
+  "distance_threshold_m": 1.0,
+  "question_count": 20,
+  "presence_questions": 10,
+  "where_questions": 10,
+  "retrieval_top_k": 5,
+  "entries": [
+    {
+      "uav_ids": [],
+      "memory_items": 0,
+      "correct": 0,
+      "accuracy": 0.0,
+      "presence_correct": 0,
+      "presence_accuracy": 0.0,
+      "where_correct": 0,
+      "where_accuracy": 0.0,
+      "avg_where_error_m": null,
+      "answered_where_count": 0
+    },
+    {
+      "uav_ids": [
+        1
+      ],
+      "memory_items": 40,
+      "correct": 10,
+      "accuracy": 0.5,
+      "presence_correct": 6,
+      "presence_accuracy": 0.6,
+      "where_correct": 4,
+      "where_accuracy": 0.4,
+      "avg_where_error_m": 0.5226792703094328,
+      "answered_where_count": 6
+    },
+    {
+      "uav_ids": [
+        2
+      ],
+      "memory_items": 40,
+      "correct": 8,
+      "accuracy": 0.4,
+      "presence_correct": 4,
+      "presence_accuracy": 0.4,
+      "where_correct": 4,
+      "where_accuracy": 0.4,
+      "avg_where_error_m": 0.2475854479458167,
+      "answered_where_count": 5
+    },
+    {
+      "uav_ids": [
+        3
+      ],
+      "memory_items": 40,
+      "correct": 9,
+      "accuracy": 0.45,
+      "presence_correct": 5,
+      "presence_accuracy": 0.5,
+      "where_correct": 4,
+      "where_accuracy": 0.4,
+      "avg_where_error_m": 0.4843698453224966,
+      "answered_where_count": 5
+    },
+    {
+      "uav_ids": [
+        1,
+        2
+      ],
+      "memory_items": 80,
+      "correct": 15,
+      "accuracy": 0.75,
+      "presence_correct": 8,
+      "presence_accuracy": 0.8,
+      "where_correct": 7,
+      "where_accuracy": 0.7,
+      "avg_where_error_m": 0.3051333066636734,
+      "answered_where_count": 8
+    },
+    {
+      "uav_ids": [
+        1,
+        3
+      ],
+      "memory_items": 80,
+      "correct": 14,
+      "accuracy": 0.7,
+      "presence_correct": 9,
+      "presence_accuracy": 0.9,
+      "where_correct": 5,
+      "where_accuracy": 0.5,
+      "avg_where_error_m": 0.6482524401892029,
+      "answered_where_count": 7
+    },
+    {
+      "uav_ids": [
+        2,
+        3
+      ],
+      "memory_items": 80,
+      "correct": 12,
+      "accuracy": 0.6,
+      "presence_correct": 6,
+      "presence_accuracy": 0.6,
+      "where_correct": 6,
+      "where_accuracy": 0.6,
+      "avg_where_error_m": 0.6141797326425309,
+      "answered_where_count": 8
+    },
+    {
+      "uav_ids": [
+        1,
+        2,
+        3
+      ],
+      "memory_items": 120,
+      "correct": 18,
+      "accuracy": 0.9,
+      "presence_correct": 10,
+      "presence_accuracy": 1.0,
+      "where_correct": 8,
+      "where_accuracy": 0.8,
+      "avg_where_error_m": 0.23648333560046536,
+      "answered_where_count": 9
+    }
+  ],
+  "reference_evidence": {
+    "paired_targets_per_uav": {
+      "1": 4,
+      "2": 4,
+      "3": 2
+    },
+    "initial_images_per_m0_uav": 200,
+    "description": "Each target has one verified source UAV and two questions. The reference initial sample includes all targets assigned to its UAV."
+  }
+}
