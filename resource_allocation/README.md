@@ -7,7 +7,7 @@ runs without a model server or raw video.
 
 ## Quick start
 
-From the repository root on Linux with Python 3.11, run the following commands to reproduce Table VII.
+From the repository root on Linux with Python 3.11, run the following commands.
 
 ```bash
 python3.11 -m venv resource_allocation/.venv
