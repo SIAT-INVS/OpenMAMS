@@ -329,7 +329,7 @@ After each trial, the benchmark looks up the [measured QA accuracy](dataset/pmas
 for the memories available at the server.
 
 Run the default penalty successive optimization (PSO) solver on CPU from the
-repository root. The benchmark uses a separate Python environment and runs
+repository root to reproduce Table VII. The benchmark uses a separate Python environment and runs
 without CARLA or Ollama.
 
 ```bash
@@ -338,8 +338,7 @@ resource_allocation/.venv/bin/python -m pip install -r resource_allocation/requi
 bash resource_allocation/run_pmas.sh
 ```
 
-Use enumeration to reproduce Table VII and compare the Quality of Memory
-(QoM) achieved by both solvers on the same median channel.
+Use enumeration to evaluate the optimality gap of PSO.
 
 ```bash
 bash resource_allocation/run_pmas.sh enumeration
