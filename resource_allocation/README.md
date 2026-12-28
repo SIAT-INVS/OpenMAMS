@@ -7,7 +7,7 @@ runs without a model server or raw video.
 
 ## Quick start
 
-From the repository root on Linux with Python 3.11, run the following commands.
+From the repository root on Linux with Python 3.11, run the following commands to reproduce Table VII.
 
 ```bash
 python3.11 -m venv resource_allocation/.venv
@@ -20,7 +20,7 @@ SenCen maximizes upload count, ComCen maximizes sum spectral efficiency,
 and FairCen maximizes minimum spectral efficiency. Remember keeps the
 initial memory without requesting uploads.
 
-Use enumeration to reproduce Table VII and check the QoM gap.
+Use enumeration to check the QoM gap.
 
 ```bash
 bash resource_allocation/run_pmas.sh enumeration
